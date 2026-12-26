@@ -8447,13 +8447,13 @@ html:not(.js) .cards{margin-top:26px}
         <select aria-label="סינון לפי תחום" id="category"><option value="0">כל התחומים</option><option value="1">מטבחים ושיש</option><option value="2">חדרי רחצה</option><option value="3">דלתות וחלונות</option><option value="4">מעקות ומחיצות</option><option value="5">מערכות הבניין</option><option value="6">מים וגז</option></select><svg class="ico ico-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
       </div>
       <div class="views" role="group" aria-label="תצוגת הספקים">
-        <button id="grid" aria-pressed="true" aria-label="תצוגת כרטיסים" title="תצוגת כרטיסים"><svg class="ico ico-grid" aria-hidden="true"><use href="#i-grid"/></svg></button>
-        <button id="list" aria-pressed="false" aria-label="תצוגת רשימה" title="תצוגת רשימה"><svg class="ico ico-list" aria-hidden="true"><use href="#i-list"/></svg></button>
+        <button id="grid" aria-pressed="false" aria-label="תצוגת כרטיסים" title="תצוגת כרטיסים"><svg class="ico ico-grid" aria-hidden="true"><use href="#i-grid"/></svg></button>
+        <button id="list" aria-pressed="true" aria-label="תצוגת רשימה" title="תצוגת רשימה"><svg class="ico ico-list" aria-hidden="true"><use href="#i-list"/></svg></button>
       </div>
     </div>
     <div class="summary" hidden><span id="matched"></span><button class="reset">איפוס סינון <svg class="ico ico-x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div id="results" role="status" class="sr"></div>
-    <ul class="cards" aria-label="פרטי קשר לספקים ולקבלנים" id="providers">
+    <ul class="cards list" aria-label="פרטי קשר לספקים ולקבלנים" id="providers">
       <li class="card" data-id="ideal" data-cat="6" data-terms="דוד שמש קולטים דוד חשמל מים חמים נזילה מהדוד">
         <div class="about"><span class="trade sand"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg></span><div><h2>אידיאל / אמקור</h2><p>דודי שמש</p></div><button class="fav enhanced" aria-pressed="false" aria-label="שמירת אידיאל / אמקור במועדפים" title="שמירה במועדפים"><svg class="ico ico-star" aria-hidden="true"><use href="#i-star"/></svg></button></div>
         <div class="line numbers"><a href="tel:035500464" aria-label="חיוג לאידיאל / אמקור 03-5500464"><svg class="ico ico-phone" aria-hidden="true"><use href="#i-phone"/></svg><bdi dir="ltr">03-5500464</bdi></a><button class="copy enhanced" data-value="03-5500464" title="העתקת טלפון" aria-label="העתקת טלפון של אידיאל / אמקור"><svg class="ico ico-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico ico-check" aria-hidden="true"><use href="#i-check"/></svg></button></div>
@@ -8641,7 +8641,7 @@ html:not(.js) .cards{margin-top:26px}
     toastTimer = setTimeout(() => toast.classList.remove('open'),2300);
   }
   function display(mode) {
-    const list = mode === 'list';
+    const list = mode !== 'grid';
     $('#providers').classList.toggle('list',list);
     $('#grid').setAttribute('aria-pressed',String(!list));
     $('#list').setAttribute('aria-pressed',String(list));
